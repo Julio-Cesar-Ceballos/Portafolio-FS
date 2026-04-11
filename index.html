@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Julio Ceballos — Full Stack Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --bg2: #0f1421;
+      --card: #131929;
+      --border: #1e2d45;
+      --accent: #00d4ff;
+      --accent2: #0066ff;
+      --green: #00ff88;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --mono: 'Space Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── GRID BG ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(10,14,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-logo span { color: var(--muted); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 2rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: var(--mono);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .name { color: var(--text); }
+    .hero h1 .role {
+      display: block;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.8rem;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.2s;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    }
+
+    .btn-primary:hover {
+      background: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.8rem;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(0,212,255,0.05);
+    }
+
+    /* ── STATS ── */
+    .stats {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+    }
+
+    .stat {
+      flex: 1;
+      padding: 2rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.25rem;
+    }
+
+    /* ── SECTION ── */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── PROJECTS GRID ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(0,212,255,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .project-card:hover::before { transform: scaleX(1); }
+
+    .project-card.wip {
+      border-color: rgba(255,170,0,0.2);
+    }
+
+    .project-card.wip::before {
+      background: linear-gradient(90deg, #ffaa00, #ff6600);
+    }
+
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .project-icon {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      background: rgba(0,212,255,0.08);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .project-card.wip .project-icon {
+      background: rgba(255,170,0,0.08);
+    }
+
+    .wip-badge {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffaa00;
+      background: rgba(255,170,0,0.1);
+      border: 1px solid rgba(255,170,0,0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+    }
+
+    .project-name {
+      font-family: var(--mono);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(0,212,255,0.06);
+      border: 1px solid rgba(0,212,255,0.15);
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+    }
+
+    .project-card.wip .tag {
+      color: #ffaa00;
+      background: rgba(255,170,0,0.06);
+      border-color: rgba(255,170,0,0.15);
+    }
+
+    .project-link {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+
+    .project-link:hover { gap: 0.7rem; }
+    .project-link .arrow { transition: transform 0.2s; }
+    .project-link:hover .arrow { transform: translateX(3px); }
+
+    .project-card.wip .project-link { color: #ffaa00; pointer-events: none; }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+    }
+
+    .skill-group-title {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .skill-item {
+      font-size: 0.875rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-item::before {
+      content: '▸';
+      color: var(--accent);
+      font-size: 0.7rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 3rem;
+      text-align: center;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    }
+
+    .contact-box h3 {
+      font-family: var(--mono);
+      font-size: 1.5rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    footer span { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tag  { animation: fadeUp 0.5s ease both; }
+    .hero h1   { animation: fadeUp 0.5s 0.1s ease both; }
+    .hero-desc { animation: fadeUp 0.5s 0.2s ease both; }
+    .hero-cta  { animation: fadeUp 0.5s 0.3s ease both; }
+
+    /* ── CURSOR BLINK ── */
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .stats { flex-direction: column; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .contact-box { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">julio<span>.</span>dev</div>
+    <ul class="nav-links">
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Full Stack Developer</div>
+    <h1>
+      <span class="name">Julio Ceballos</span>
+      <span class="role">Builds apps that<br>work for real.</span>
+    </h1>
+    <p class="hero-desc">
+      Desarrollo PWAs y aplicaciones móviles para pequeñas empresas colombianas.
+      React, Firebase, Turso, Netlify — soluciones reales con arquitecturas SaaS y monetización local.
+    </p>
+    <div class="hero-cta">
+      <a href="#proyectos" class="btn-primary">Ver proyectos</a>
+      <a href="mailto:juliocesarceballos2016@gmail.com" class="btn-outline">Contactar</a>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">6+</span>
+      <span class="stat-label">Proyectos entregados</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">PWA</span>
+      <span class="stat-label">Especialidad</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">SaaS</span>
+      <span class="stat-label">Arquitectura</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">COL</span>
+      <span class="stat-label">Mercado local</span>
+    </div>
+  </div>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Proyectos</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🛒</div>
+        </div>
+        <div class="project-name">Tienda Fácil</div>
+        <p class="project-desc">
+          POS PWA para pequeños comercios. Gestión de ventas, inventario, impresión térmica Bluetooth y sistema de licencias con periodo de prueba.
+        </p>
+        <div class="project-stack">
+          <span class="tag">React</span>
+          <span class="tag">Vite</span>
+          <span class="tag">Turso</span>
+          <span class="tag">Netlify</span>
+          <span class="tag">Web Bluetooth</span>
+        </div>
+        <a href="https://tienda-facil.netlify.app" target="_blank" class="project-link">
+          Ver proyecto <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">💰</div>
+        </div>
+        <div class="project-name">Mis Finanzas PWA</div>
+        <p class="project-desc">
+          App de gestión de finanzas personales. Registro de ingresos y gastos, categorías, reportes visuales y sincronización en la nube con Supabase.
+        </p>
+        <div class="project-stack">
+          <span class="tag">React</span>
+          <span class="tag">Vite</span>
+          <span class="tag">Supabase</span>
+          <span class="tag">Vercel</span>
+        </div>
+        <a href="https://mis-finanzas-pwa-supabase.vercel.app" target="_blank" class="project-link">
+          Ver proyecto <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🛍️</div>
+        </div>
+        <div class="project-name">MercadoCloud</div>
+        <p class="project-desc">
+          Plaza de mercado multi-producto en la nube. Catálogo por usuario, gestión de imágenes con Firebase Storage y panel de administración.
+        </p>
+        <div class="project-stack">
+          <span class="tag">React</span>
+          <span class="tag">Vite</span>
+          <span class="tag">Firebase</span>
+          <span class="tag">Firestore</span>
+        </div>
+        <a href="https://mercado-cloud-varios.web.app" target="_blank" class="project-link">
+          Ver proyecto <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🍅</div>
+        </div>
+        <div class="project-name">Tomate Cloud</div>
+        <p class="project-desc">
+          App de productividad con técnica Pomodoro para gestión del tiempo. Sesiones configurables, historial y estadísticas de enfoque.
+        </p>
+        <div class="project-stack">
+          <span class="tag">React</span>
+          <span class="tag">Firebase</span>
+          <span class="tag">PWA</span>
+        </div>
+        <a href="https://tomate-cloud-muestra.web.app" target="_blank" class="project-link">
+          Ver proyecto <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="project-card wip">
+        <div class="project-header">
+          <div class="project-icon">🅿️</div>
+          <span class="wip-badge">En desarrollo</span>
+        </div>
+        <div class="project-name">Parking Manager</div>
+        <p class="project-desc">
+          Sistema de gestión de parqueadero. Control de entradas/salidas, tarifas por tipo de vehículo y reportes de ingresos diarios.
+        </p>
+        <div class="project-stack">
+          <span class="tag">React</span>
+          <span class="tag">Vercel</span>
+          <span class="tag">PWA</span>
+        </div>
+        <span class="project-link">Próximamente <span class="arrow">→</span></span>
+      </div>
+
+      <div class="project-card wip">
+        <div class="project-header">
+          <div class="project-icon">☕</div>
+          <span class="wip-badge">En desarrollo</span>
+        </div>
+        <div class="project-name">Cafetería PWA</div>
+        <p class="project-desc">
+          Sistema de gestión para cafeterías y restaurantes. Pedidos, menú digital, caja y análisis de ventas. Migrado a Firebase con panel de analytics.
+        </p>
+        <div class="project-stack">
+          <span class="tag">React</span>
+          <span class="tag">Firebase</span>
+          <span class="tag">Firestore</span>
+          <span class="tag">PWA</span>
+        </div>
+        <span class="project-link">Próximamente <span class="arrow">→</span></span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" style="padding-top:0">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Stack técnico</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Frontend</div>
+        <div class="skill-list">
+          <span class="skill-item">React / Vite</span>
+          <span class="skill-item">TypeScript</span>
+          <span class="skill-item">CSS / Tailwind</span>
+          <span class="skill-item">PWA / Service Worker</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Backend / DB</div>
+        <div class="skill-list">
+          <span class="skill-item">Firebase / Firestore</span>
+          <span class="skill-item">Supabase</span>
+          <span class="skill-item">Turso (SQLite)</span>
+          <span class="skill-item">Netlify Functions</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Mobile</div>
+        <div class="skill-list">
+          <span class="skill-item">React Native / Expo</span>
+          <span class="skill-item">Flutter</span>
+          <span class="skill-item">Web Bluetooth</span>
+          <span class="skill-item">ESC/POS (Impresión)</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Deploy / Tools</div>
+        <div class="skill-list">
+          <span class="skill-item">Vercel</span>
+          <span class="skill-item">Netlify</span>
+          <span class="skill-item">Git / GitHub</span>
+          <span class="skill-item">MercadoPago / Nequi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" style="padding-top:0">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Contacto</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="contact-box">
+      <h3>¿Tienes un proyecto en mente?<span class="cursor"></span></h3>
+      <p>Desarrollador disponible para proyectos freelance en Colombia y Latinoamérica.<br>
+      PWAs, apps móviles, sistemas SaaS y soluciones para pequeñas empresas.</p>
+      <div class="contact-links">
+        <a href="mailto:juliocesarceballos2016@gmail.com" class="btn-primary">
+          Enviar correo
+        </a>
+        <a href="tel:3147508365" class="btn-outline">
+          📱 314 750 8365
+        </a>
+        <a href="https://portafolio-ds-two.vercel.app" target="_blank" class="btn-outline">
+          Ver portafolio DS →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>julio.dev</span> — Guarne, Antioquia, Colombia · 2025
+  </footer>
+
+</body>
+</html>
