@@ -23,9 +23,11 @@ Portafolio personal de proyectos Full Stack, desarrollado como sitio web estáti
 |---|---|---|---|
 | [Tienda Fácil](https://tienda-facil.netlify.app) | POS PWA para pequeños comercios con impresión térmica Bluetooth y licenciamiento | React, Vite, Turso, Netlify | ✅ Activo |
 | [Mis Finanzas PWA](https://mis-finanzas-pwa-supabase.vercel.app) | Gestión de finanzas personales con reportes visuales | React, Vite, Supabase, Vercel | ✅ Activo |
-| [MercadoCloud](https://mercado-cloud-varios.web.app) | Plaza de mercado multi-usuario en la nube | React, Vite, Firebase, Firestore | ✅ Activo |
+| [MercadoCloud](https://mercado-cloud-varios.web.app) | Plaza de mercado multi-usuario en la nube | React, Vite, Firebase, Firestore | 🚧 En desarrollo |
 | [Tomate Cloud](https://tomate-cloud-muestra.web.app) | App de productividad con técnica Pomodoro | React, Firebase, PWA | ✅ Activo |
-| Parking Manager | Sistema de gestión de parqueadero | React, Vercel, PWA | 🚧 En desarrollo |
+| [Parking Manager](https://parking-manager-iota.vercel.app/) | Sistema de gestión de parqueadero | React, Vercel, PWA | ✅ Activo |
+| [Proyecto Matemático](https://proyecto-matematico-olive.vercel.app/) | Aplicación web de apoyo para el aprendizaje y la práctica de matemáticas | Vercel | ✅ Activo |
+| [Agenda Lunar](https://agenda-lunar.vercel.app/) | Agenda digital para organizar actividades y eventos | Vercel | ✅ Activo |
 | Cafetería PWA | Sistema de gestión para cafeterías con analytics | React, Firebase, Firestore | 🚧 En desarrollo |
 
 ### 📁 Estructura del proyecto
@@ -80,9 +82,11 @@ Personal Full Stack portfolio, built as a static website deployed on Vercel. It 
 |---|---|---|---|
 | [Tienda Fácil](https://tienda-facil.netlify.app) | PWA POS for small retailers with Bluetooth thermal printing and licensing | React, Vite, Turso, Netlify | ✅ Live |
 | [Mis Finanzas PWA](https://mis-finanzas-pwa-supabase.vercel.app) | Personal finance manager with visual reports | React, Vite, Supabase, Vercel | ✅ Live |
-| [MercadoCloud](https://mercado-cloud-varios.web.app) | Multi-user cloud marketplace | React, Vite, Firebase, Firestore | ✅ Live |
+| [MercadoCloud](https://mercado-cloud-varios.web.app) | Multi-user cloud marketplace | React, Vite, Firebase, Firestore | 🚧 In progress |
 | [Tomate Cloud](https://tomate-cloud-muestra.web.app) | Productivity app using the Pomodoro technique | React, Firebase, PWA | ✅ Live |
-| Parking Manager | Parking lot management system | React, Vercel, PWA | 🚧 In progress |
+| [Parking Manager](https://parking-manager-iota.vercel.app/) | Parking lot management system | React, Vercel, PWA | ✅ Live |
+| [Proyecto Matemático](https://proyecto-matematico-olive.vercel.app/) | Web app for learning and practicing mathematics | Vercel | ✅ Live |
+| [Agenda Lunar](https://agenda-lunar.vercel.app/) | Digital agenda for organizing activities and events | Vercel | ✅ Live |
 | Cafetería PWA | Cafeteria management system with analytics | React, Firebase, Firestore | 🚧 In progress |
 
 ### 📁 Project structure
